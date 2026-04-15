@@ -62,6 +62,16 @@
     if (mobileMenu?.classList.contains('open')) toggleMenu();
   }));
 
+  // Mobile submenu (Hizmetler) — accordion toggle
+  $$('.mobile-submenu').forEach(sub => {
+    const trigger = sub.querySelector('.mobile-submenu__trigger');
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = sub.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
   // ========== SMOOTH SCROLL (extra anchor offset) ==========
   $$('a[href^="#"]').forEach(link => {
     link.addEventListener('click', (e) => {

@@ -30,6 +30,23 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ========== DROPDOWN (touch-friendly) ==========
+  $$('.navbar__dropdown').forEach(dd => {
+    const trigger = dd.querySelector('.navbar__link');
+    trigger?.addEventListener('click', (e) => {
+      // On touch / no-hover devices, first tap opens dropdown
+      if (!matchMedia('(hover: hover)').matches) {
+        e.preventDefault();
+        dd.classList.toggle('open');
+      }
+    });
+  });
+  document.addEventListener('click', (e) => {
+    $$('.navbar__dropdown.open').forEach(dd => {
+      if (!dd.contains(e.target)) dd.classList.remove('open');
+    });
+  });
+
   // ========== MOBILE MENU ==========
   const burger = $('.navbar__burger');
   const mobileMenu = $('.mobile-menu');

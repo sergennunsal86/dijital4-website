@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" role="img" aria-label="Dijital4">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EE6E2A"/>
+      <stop offset="100%" stop-color="#FF9A5A"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="2" y="8" width="44" height="44" rx="12" fill="url(#g1)"/>
+    <text x="24" y="40" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="24" fill="#0B0B10">D4</text>
+    <text x="56" y="40" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="24" fill="currentColor">Dijital<tspan fill="#EE6E2A">4</tspan></text>
+  </g>
+</svg>

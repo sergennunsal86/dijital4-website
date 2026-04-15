@@ -48,7 +48,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
+}
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -56,6 +61,8 @@ body {
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   position: relative;
   transition: background var(--transition), color var(--transition);
@@ -554,7 +561,7 @@ img, svg { max-width: 100%; display: block; }
 }
 
 /* ============ SECTIONS ============ */
-.section { padding: clamp(4rem, 8vw, 7rem) 0; position: relative; }
+.section { padding: clamp(4rem, 8vw, 7rem) 0; position: relative; overflow-x: clip; }
 
 .section__head {
   text-align: center;
@@ -899,6 +906,7 @@ img, svg { max-width: 100%; display: block; }
   border-top: 1px solid var(--border);
   position: relative;
   z-index: 2;
+  overflow-x: clip;
 }
 
 .footer__grid {
@@ -1034,6 +1042,7 @@ img, svg { max-width: 100%; display: block; }
 
 /* Mobile */
 @media (max-width: 560px) {
+  .container { padding: 0 1rem; }
   .navbar__logo { font-size: 1.1rem; }
   .navbar__logo-mark { width: 36px; height: 36px; font-size: 0.85rem; }
   .theme-toggle, .navbar__burger { width: 38px; height: 38px; }
